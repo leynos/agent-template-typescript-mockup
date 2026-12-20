@@ -339,8 +339,8 @@ Keep docs close to code.
   upstream merge from a released version and an eligible installed version.
   Verify the workaround against the fixed version before removing it.
 - Apply the same policy to Stylelint, Semgrep and semantic accessibility
-  checks. Prefer semantic elements, accessible names and behavioural tests
-  to exceptions that hide missing UI contracts.
+  checks. Prefer semantic elements, accessible names and behavioural tests to
+  exceptions that hide missing UI contracts.
 - **Type‑checking**: Run `bun check:types` to surface TypeScript issues
   early.
 - **Import hygiene**: Enforce sorted, grouped imports; no unused or extraneous
