@@ -4,8 +4,6 @@
 
 - **Code is for humans.** Code should be written with clarity and empathy, with
   the expectation that a tired teammate may need to debug it at 3 a.m.
-- **Comment *why*, not *what*.** Comments should explain assumptions,
-  edge cases, trade-offs, or complexity. Avoid echoing the obvious.
 - **Clarity over cleverness.** Favour explicit constructs over terse or
   obscure idioms. Prefer code that is easy to follow.
 - **Use functions and composition.** Repetition should be reduced by
@@ -32,6 +30,40 @@
   lines. Long switch statements or dispatch tables should be broken up by
   feature and constituents colocated with targets. Large blocks of test data
   should be moved to external data files.
+
+## Comments and deferred work
+
+- **Code before commentary.** Use expressive names, coherent abstractions,
+  explicit domain models, and enforceable contracts in preference to
+  explanatory prose. Refactor avoidable complexity rather than documenting it.
+- **Document irreducible rationale.** Preserve useful explanations of external
+  constraints, contractual semantics, safety obligations, mathematical
+  reasoning, and substantive design decisions. Do not narrate the
+  implementation or rationalize remediable deficiencies.
+- **Enforce invariants.** Where a comment describes a requirement that types,
+  ownership, encapsulation, validation, tests, or static analysis could
+  enforce, prefer a proportionate enforcement mechanism.
+- **Track deferred work locally.** Every actionable `TODO`, `FIXME`, `HACK`,
+  `XXX`, or equivalent marker must reference an open issue in the repository's
+  issue tracker. Reuse existing issues where applicable. Do not use comments as
+  a backlog.
+- **Track external blockers locally.** An external issue reference does not
+  replace a local tracking issue. Record the external dependency, its impact,
+  and the conditions under which the workaround can be removed.
+- **Distinguish exceptions from deferred fixes.** Required diagnostic
+  suppressions must carry a specific justification, not a spurious `TODO` or
+  `FIXME`. Temporary suppressions must reference a local issue tracking their
+  removal. Address the underlying deficiency rather than suppressing valid
+  diagnostics.
+- **Reconcile action markers.** When modifying affected code or upgrading
+  dependencies, verify associated tracking issues. Remove obsolete markers and
+  retire resolved workarounds when the supported dependency and toolchain
+  ranges permit. Reconcile closed or superseded local issues against the
+  implementation.
+- **Respect scope.** Resolve deficiencies within the authorized scope. Record
+  substantial out-of-scope findings as separate, locally tracked work;
+  consolidate trivial related findings. Do not expand an unrelated change
+  merely to eliminate comments.
 
 ## Documentation Maintenance
 
@@ -65,6 +97,11 @@
   - Passes lint checks. (Use `bun lint` to verify).
   - Adheres to formatting standards tested using a formatting validator. (Use
     `bun fmt` to verify).
+
+- Before review, inspect the complete diff, including tests and documentation.
+  Inspect new and modified comments, action markers, workarounds, and
+  diagnostic suppressions. Confirm that they comply with the comments and
+  deferred-work policy.
 
 - **Committing:**
 
@@ -286,6 +323,24 @@ Keep docs close to code.
   - In this repo: use `bun fmt`, `bun lint`, and `bun check:types`.
   - Biome respects `.biomeignore` and VCS ignore files; large build trees like
     any `dist/` directory are excluded.
+- Treat diagnostic suppressions as a last resort. Fix valid TypeScript and
+  Biome diagnostics at their source. Do not weaken compiler or linter settings
+  merely to pass a gate.
+- Use the narrowest necessary Biome suppression with a rule identifier and
+  a reason, for example `// biome-ignore lint/category/rule: justification`. Do
+  not introduce blanket ignores for first-party code.
+- For an intentional type error, prefer `@ts-expect-error` with a reason so the
+  compiler also rejects unused directives. A negative type test can justify an
+  enduring expectation; a provisional workaround requires a local issue. Avoid
+  `@ts-ignore` and do not introduce `@ts-nocheck` to bypass checking.
+- If additional linters such as ESLint are adopted, apply the same principles
+  to their directives, including `eslint-disable`.
+- When checking an external blocker against dependency updates, distinguish an
+  upstream merge from a released version and an eligible installed version.
+  Verify the workaround against the fixed version before removing it.
+- Apply the same policy to Stylelint, Semgrep and semantic accessibility
+  checks. Prefer semantic elements, accessible names and behavioural tests
+  to exceptions that hide missing UI contracts.
 - **Type‑checking**: Run `bun check:types` to surface TypeScript issues
   early.
 - **Import hygiene**: Enforce sorted, grouped imports; no unused or extraneous
@@ -421,7 +476,8 @@ Keep docs close to code.
 
 - `bun fmt`, `bun lint`, `bun check:types`, `bun test` all clean; no Biome
   warnings; no TypeScript errors; coverage thresholds hold.
-- No `any`, no `@ts-ignore`; use `@ts-expect-error` only with a reason.
+- No `any`, no `@ts-ignore`; diagnostic exceptions comply with the comments
+  and deferred-work policy.
 - All async APIs accept `AbortSignal` where relevant; all fetchers validated
   against runtime schemas.
 - Module headers present; public exports documented; design tokens consistent
