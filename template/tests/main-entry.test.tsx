@@ -1,6 +1,8 @@
 /**
- * @file Verify that the application entry point exposes an accessible loading
- * state while lazy content resolves and lets hosts mount and unmount the app.
+ * @file Test how AppRoot in src/main.tsx presents an accessible LoadingBackdrop
+ * during lazy loading and how hosts mount and unmount the app via renderApp.
+ * Each test waits for src/i18n.ts and restores the default locale so that
+ * translated status labels are predictable.
  */
 import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 import { cleanup, render, screen } from "@testing-library/react";
