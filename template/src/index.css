@@ -22,6 +22,10 @@
 }
 
 @layer components {
+  .mobile-shell__host {
+    @apply flex min-h-screen items-center justify-center bg-base-200/80 px-4 py-10;
+  }
+
   /* Floating drawer for global controls (theme + display). */
   .global-controls__panel {
     @apply flex w-56 flex-col gap-3 rounded-2xl border border-base-300/50 bg-base-100/95 p-4 text-base-content shadow-2xl shadow-base-300/40 backdrop-blur;

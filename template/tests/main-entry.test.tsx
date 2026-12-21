@@ -6,6 +6,10 @@ import { DEFAULT_LOCALE } from "../src/app/i18n/supported-locales";
 import i18n, { i18nReady } from "../src/i18n";
 import { AppRoot, LoadingBackdrop, renderApp } from "../src/main";
 
+function MountedApp() {
+  return <p>Mounted</p>;
+}
+
 type DeferredComponent = {
   Component: React.ComponentType;
   resolve: () => void;
@@ -59,7 +63,7 @@ describe("main entry Suspense flow", () => {
 
     await act(async () => {
       const mountedRoot = renderApp(mount, {
-        AppComponent: () => <p>Mounted</p>,
+        AppComponent: MountedApp,
       }) as unknown as { unmount: () => void };
       dispose = () => mountedRoot.unmount();
       await Promise.resolve();
