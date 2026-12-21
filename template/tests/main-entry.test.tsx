@@ -1,3 +1,7 @@
+/**
+ * @file Verify that the application entry point exposes an accessible loading
+ * state while lazy content resolves and lets hosts mount and unmount the app.
+ */
 import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 import { cleanup, render, screen } from "@testing-library/react";
 import React, { act } from "react";
