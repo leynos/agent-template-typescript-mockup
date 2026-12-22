@@ -1,3 +1,9 @@
+/**
+ * @file Test how AppRoot in src/main.tsx presents an accessible LoadingBackdrop
+ * during lazy loading and how hosts mount and unmount the app via renderApp.
+ * Each test waits for src/i18n.ts and restores the default locale so that
+ * translated status labels are predictable.
+ */
 import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 import { cleanup, render, screen } from "@testing-library/react";
 import React, { act } from "react";
@@ -5,6 +11,10 @@ import React, { act } from "react";
 import { DEFAULT_LOCALE } from "../src/app/i18n/supported-locales";
 import i18n, { i18nReady } from "../src/i18n";
 import { AppRoot, LoadingBackdrop, renderApp } from "../src/main";
+
+function MountedApp() {
+  return <p>Mounted</p>;
+}
 
 type DeferredComponent = {
   Component: React.ComponentType;
@@ -59,7 +69,7 @@ describe("main entry Suspense flow", () => {
 
     await act(async () => {
       const mountedRoot = renderApp(mount, {
-        AppComponent: () => <p>Mounted</p>,
+        AppComponent: MountedApp,
       }) as unknown as { unmount: () => void };
       dispose = () => mountedRoot.unmount();
       await Promise.resolve();
