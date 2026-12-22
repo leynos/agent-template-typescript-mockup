@@ -1,5 +1,17 @@
 # Developers' guide
 
+## Generated contributor guidance
+
+**Maintenance rule.** Keep the shared policy in
+[Comments and deferred work](../template/AGENTS.md#comments-and-deferred-work)
+aligned with the other templates. That section is the source of truth for
+generated projects.
+
+**Context.** The generated `AGENTS.md` also covers TypeScript, Biome and
+semantic frontend checks. Permanent, justified diagnostic exceptions fall
+outside deferred work. Temporary exceptions need a local issue even when
+upstream is the blocker.
+
 ## Spelling gate
 
 `make spelling` runs `typos-config-builder gate --repository .` through
