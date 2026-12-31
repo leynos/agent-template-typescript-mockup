@@ -4,7 +4,8 @@ _subdirectory: template
 project_name:
   type: str
   help: What is your project name? (use-kebab-case)
-  validator: "{% if not project_name | regex_search('^[a-z][a-z0-9-]*$') %}Project name must be lowercase with hyphens only{% endif %}"
+  validator: "{% if not project_name |
+    regex_search('^[a-z][a-z0-9-]*$') %}Project name must be lowercase with hyphens only{% endif %}"
 
 project_title:
   type: str

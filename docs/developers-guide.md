@@ -41,3 +41,8 @@ The parent repository no longer has Python tests, so `pytest.ini`, `make test`
 and the CI `make test` step were removed with them. The parent's checks are
 `make check-fmt`, the Markdown lint in CI and `make spelling`; the generated
 project's own gates are defined in `template/Makefile`.
+
+`make lint` runs `yamllint --strict` over every tracked YAML file and
+`actionlint` over this repository's workflows. Put yamllint 1.38.0
+(`uv tool install 'yamllint==1.38.0'`), actionlint 1.7.12 and ShellCheck on
+`PATH`.
