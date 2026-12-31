@@ -1,11 +1,5 @@
 # Repository guidance
 
-## What Not to Optimize Yet
-
-Do not invest effort in build automation, build pipeline work, estate-wide
-tooling rollouts, or large-scale refactoring for this prototype. Leave that work
-to the full product. Keep the checks that already exist passing.
-
 <!-- typos-config-builder:agents-md:start -->
 
 ## Spelling
